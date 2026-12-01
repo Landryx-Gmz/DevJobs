@@ -1,0 +1,333 @@
+/* =========================================================
+   1. BASE GLOBAL DE LA PÁGINA
+   ========================================================= */
+body {
+    background: #060d18;                 /* Fondo general azul muy oscuro */
+    color: #f8fafc;                      /* Color de letra blanco suave */
+    font-family: system-ui, sans-serif;  /* Fuente moderna del sistema */
+    margin: 0;                           /* Quita el margen blanco que pone el navegador */
+}
+
+/* =========================================================
+   2. CABECERA SUPERIOR (usamos > para tocar SOLO el header de body)
+   ========================================================= */
+body > header {
+    display: flex;                       /* Pone Logo, Menú y Botones en una misma fila */
+    justify-content: space-between;      /* Reparte izquierda, centro y derecha */
+    align-items: center;                 /* Alinea los 3 bloques a la misma altura vertical */
+    padding: 0.8rem 2rem;                /* Aire interior: 0.8rem arriba/abajo, 2rem lados */
+    border-bottom: 1px solid #1e2d42;    /* Línea fina divisoria debajo del menú */
+}
+
+body > header h2 {
+    margin: 0;                           /* Quita márgenes extra al título DevJobs */
+    font-size: 1.4rem;                   /* Tamaño del logo de texto */
+}
+
+body > header a {
+    color: #cbd5e1;                      /* Color gris claro (quita el azul/morado por defecto) */
+    text-decoration: none;               /* Quita el subrayado de los enlaces */
+    margin-left: 1rem;                   /* Separa cada enlace del anterior */
+    font-size: 0.95rem;                  /* Tamaño de letra limpio */
+    transition: color 0.2s;              /* Suaviza el cambio de color al pasar el ratón */
+}
+
+body > header a:hover,
+body > header a.nav-active {
+    color: #38bdf8;                      /* Resalta en azul el enlace activo o con ratón encima */
+}
+
+/* Botones de la derecha en la cabecera ("Publicar un empleo" / "Subir CV" / "Iniciar sesión") */
+body > header div a {
+    background: #1e293b;                 /* Cajita gris oscura tipo botón */
+    padding: 0.5rem 0.9rem;              /* Relleno para que parezca botón */
+    border-radius: 0.4rem;               /* Esquinas redondeadas */
+}
+
+body > header div a:hover {
+    background: #334155;                 /* Aclara un poco el botón al pasar el ratón */
+    color: #f8fafc;                      /* Mantiene el texto blanco */
+}
+
+/* =========================================================
+   3. PORTADA (index.html): HERO Y BUSCADOR
+   ========================================================= */
+main:not(.empleos-main) > section:first-child {
+    position: relative;                  /* Marca esta sección como marco de referencia para la foto */
+    isolation: isolate;                  /* Evita que la foto con z-index:-1 se esconda detrás del body */
+    overflow: hidden;                    /* Recorta cualquier borde de la foto que sobresalga */
+    text-align: center;                  /* Centra el título H1 y el subtítulo */
+    padding: 5.5rem 1rem;                /* Aire amplio arriba y abajo para lucir el fondo */
+    border-bottom: 1px solid #1e2d42;    /* Línea divisoria con la siguiente sección */
+}
+
+main:not(.empleos-main) > section:first-child img {
+    position: absolute;                  /* Saca la foto del flujo normal para ponerla detrás del texto */
+    inset: 0;                            /* La pega a las 4 esquinas de la sección (arriba, abajo, izq, der) */
+    width: 100%;                         /* Estira al 100% del ancho de la sección (ignora el width="200") */
+    height: 100%;                        /* Estira al 100% del alto de la sección */
+    object-fit: cover;                   /* Recorta con proporción sin deformar ni achatar la imagen */
+    opacity: 0.25;                       /* La oscurece al 25% para que las letras blancas se lean bien */
+    z-index: -1;                         /* Envía la foto a la capa del fondo, detrás del texto y buscador */
+}
+
+main:not(.empleos-main) > section:first-child h1 {
+    font-size: 2.5rem;                   /* Título grande y llamativo */
+    margin-bottom: 0.5rem;               /* Poco espacio debajo para pegarlo al subtítulo */
+}
+
+main:not(.empleos-main) > section:first-child p {
+    color: #94a3b8;                      /* Subtítulo en gris suave */
+    margin-bottom: 2rem;                 /* Espacio antes de la barra del buscador */
+}
+
+/* Barra del buscador de la portada */
+main:not(.empleos-main) form {
+    display: flex;                       /* Pone lupa, input y botón en fila horizontal */
+    align-items: center;                 /* Los centra verticalmente */
+    max-width: 580px;                    /* Ancho máximo para que no ocupe toda la pantalla */
+    margin: 0 auto;                      /* "auto" a izquierda/derecha centra la caja */
+    background: #111d2e;                 /* Fondo oscuro de la barra */
+    border: 1px solid #1e2d42;           /* Borde sutil alrededor del buscador */
+    padding: 0.4rem 0.6rem;              /* Espacio interior de la barra */
+    border-radius: 0.5rem;               /* Esquinas redondeadas */
+    color: #94a3b8;                      /* Color gris para el icono SVG de la lupa */
+}
+
+main:not(.empleos-main) form input {
+    flex: 1;                             /* Se estira para ocupar todo el hueco disponible */
+    background: transparent;             /* Fondo transparente (usa el del form) */
+    border: none;                        /* Quita el borde feo por defecto del input */
+    color: #f8fafc;                      /* Texto blanco cuando el usuario escribe */
+    padding: 0.5rem;                     /* Espacio alrededor del texto */
+    outline: none;                       /* Quita el recuadro al hacer clic dentro */
+    font-size: 0.95rem;                  /* Tamaño cómodo de lectura */
+}
+
+main:not(.empleos-main) form button {
+    background: #1e293b;                 /* Fondo del botón Buscar */
+    color: #f8fafc;                      /* Letra blanca */
+    border: 1px solid #334155;           /* Borde suave del botón */
+    padding: 0.55rem 1.2rem;             /* Tamaño interior del botón */
+    border-radius: 0.4rem;               /* Esquinas redondeadas */
+    cursor: pointer;                     /* Muestra la "manita" al pasar el ratón */
+    font-weight: 600;                    /* Letra seminegrita */
+}
+
+/* =========================================================
+   4. PORTADA (index.html): TARJETAS "¿POR QUÉ DEVJOBS?"
+   ========================================================= */
+main:not(.empleos-main) > section:nth-child(2) {
+    max-width: 1100px;                   /* Limita el ancho total del bloque de tarjetas */
+    margin: 0 auto;                      /* Centra el bloque en pantallas grandes */
+    padding: 3.5rem 1.5rem;              /* Espacio arriba/abajo y en los bordes móviles */
+}
+
+main:not(.empleos-main) > section:nth-child(2) header {
+    text-align: center;                  /* Centra el título "¿Por qué DevJobs?" */
+    margin-bottom: 2.5rem;               /* Espacio antes de las 3 tarjetas */
+}
+
+main:not(.empleos-main) > section:nth-child(2) footer {
+    display: grid;                       /* Activa rejilla CSS Grid */
+    gap: 1.5rem;                         /* Espacio de separación entre tarjetas */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Columnas automáticas responsive */
+}
+
+main:not(.empleos-main) article {
+    background: #111d2e;                 /* Fondo oscuro de cada tarjeta */
+    border: 1px solid #1e2d42;           /* Borde fino de la tarjeta */
+    border-radius: 0.6rem;               /* Esquinas redondeadas */
+    padding: 2rem 1.5rem;                /* Aire interior generoso */
+    text-align: center;                  /* Centra el icono, título y párrafo */
+}
+
+main:not(.empleos-main) article svg {
+    background: #0e2a47;                 /* Círculo azul oscuro detrás del icono */
+    color: #38bdf8;                      /* Color azul brillante para el trazo del SVG */
+    padding: 0.8rem;                     /* Tamaño del círculo alrededor del icono */
+    border-radius: 50%;                  /* 50% convierte el cuadrado en un círculo perfecto */
+    box-sizing: content-box;             /* Evita que el padding encoja el dibujo del icono */
+    margin-bottom: 0.5rem;               /* Separación con el título H3 */
+}
+
+main:not(.empleos-main) article p {
+    color: #94a3b8;                      /* Descripción en gris suave */
+    line-height: 1.5;                    /* Altura de línea cómoda para leer */
+}
+
+/* =========================================================
+   5. PÁGINA DE EMPLEOS (empleos.html): BUSCADOR + FILTROS
+   ========================================================= */
+.empleos-main {
+    max-width: 980px;                    /* Ancho centrado igual que la captura del curso */
+    margin: 0 auto;                      /* Centra todo el contenido de empleos */
+    padding: 3rem 1.5rem;                /* Aire superior, inferior y lateral */
+}
+
+.jobs-search h1 {
+    text-align: center;                  /* Título grande centrado */
+    font-size: 2.4rem;                   /* Tamaño destacado */
+    margin: 0 0 0.5rem;                  /* Pegado a su subtítulo */
+}
+
+.jobs-search > p {
+    text-align: center;                  /* Subtítulo centrado */
+    color: #94a3b8;                      /* Gris suave */
+    margin: 0 0 2rem;                    /* Espacio antes de la caja buscadora */
+}
+
+.search-bar {
+    display: flex;                       /* Lupa + input en la misma línea */
+    align-items: center;                 /* Alineados verticalmente */
+    background: #0b1320;                 /* Fondo oscuro de la barra */
+    border: 1px solid #1e2d42;           /* Borde fino */
+    border-radius: 0.5rem;               /* Esquinas suaves */
+    padding: 0.55rem 0.9rem;             /* Relleno cómodo */
+    color: #64748b;                      /* Color de la lupa SVG */
+}
+
+.search-bar:focus-within {
+    border-color: #09f;                  /* Ilumina el borde en azul cuando escribes dentro */
+}
+
+.search-bar input {
+    flex: 1;                             /* Ocupa todo el ancho restante */
+    background: transparent;             /* Sin fondo blanco */
+    border: none;                        /* Sin borde viejo */
+    color: #f8fafc;                      /* Texto blanco al teclear */
+    padding: 0.3rem 0.6rem;              /* Separación respecto a la lupa */
+    font-size: 0.95rem;                  /* Tamaño legible */
+    outline: none;                       /* Sin contorno feo por defecto */
+}
+
+/* Fila de desplegables <select> debajo del buscador */
+.search-filters {
+    display: flex;                       /* Pone los 4 filtros en fila */
+    flex-wrap: wrap;                     /* En móvil saltan de línea sin romper la pantalla */
+    gap: 0.75rem;                        /* Separación entre cada filtro */
+    margin-top: 0.9rem;                  /* Separación debajo del input */
+}
+
+.search-filters select {
+    background: #131c2e;                 /* Fondo gris azulado oscuro */
+    color: #cbd5e1;                      /* Texto claro */
+    border: 1px solid #1e2d42;           /* Borde discreto */
+    border-radius: 0.4rem;               /* Esquinas redondeadas */
+    padding: 0.5rem 0.9rem;              /* Tamaño cómodo al hacer clic */
+    font-size: 0.9rem;                   /* Tamaño de letra limpio */
+    cursor: pointer;                     /* Manita al pasar el ratón */
+}
+
+/* =========================================================
+   6. PÁGINA DE EMPLEOS (empleos.html): OFERTAS + PAGINACIÓN
+   ========================================================= */
+.jobs-results {
+    margin-top: 2.5rem;                  /* Separación respecto a los filtros */
+}
+
+.jobs-results h2 {
+    font-size: 1.35rem;                  /* Título "Resultados de búsqueda" */
+    margin-bottom: 1rem;                 /* Espacio antes de la caja de ofertas */
+}
+
+.jobs-listings {
+    border: 1px solid #1e2d42;           /* Marco exterior que agrupa todas las ofertas */
+    border-radius: 0.6rem;               /* Esquinas redondeadas del bloque */
+    background: #0b1320;                 /* Fondo oscuro limpio */
+    overflow: hidden;                    /* Respeta las esquinas redondeadas */
+}
+
+.job-listing-card {
+    display: flex;                       /* Texto de la oferta a la izq, botón Aplicar a la dcha */
+    justify-content: space-between;      /* Empuja cada bloque a su extremo */
+    align-items: flex-start;             /* Alinea arriba */
+    gap: 1.5rem;                         /* Espacio mínimo entre descripción y botón */
+    padding: 1.5rem;                     /* Aire interior de cada oferta */
+    border-bottom: 1px solid #1e2d42;    /* Línea divisoria entre una oferta y la siguiente */
+}
+
+.job-listing-card:last-child {
+    border-bottom: none;                 /* Quita la línea divisoria a la última oferta */
+}
+
+.job-info h3 {
+    margin: 0 0 0.3rem;                  /* Título del puesto */
+    font-size: 1.1rem;                   /* Tamaño destacado */
+}
+
+.job-info small {
+    color: #94a3b8;                      /* Empresa | Ubicación en gris */
+    font-size: 0.88rem;                  /* Un punto más pequeño */
+}
+
+.job-info p {
+    color: #cbd5e1;                      /* Descripción de la oferta */
+    margin: 0.75rem 0 0;                 /* Separación arriba */
+    line-height: 1.5;                    /* Lectura cómoda */
+    font-size: 0.94rem;                  /* Tamaño equilibrado */
+}
+
+/* Botón azul "Aplicar" */
+.button-apply-job {
+    background: #1d74e4;                 /* Azul vivo igual que la captura */
+    color: #ffffff;                      /* Texto blanco */
+    border: none;                        /* Sin borde */
+    border-radius: 0.4rem;               /* Esquinas suaves */
+    padding: 0.55rem 1.2rem;             /* Tamaño del botón */
+    font-weight: 600;                    /* Seminegrita */
+    cursor: pointer;                     /* Manita al pasar por encima */
+    white-space: nowrap;                 /* Evita que el texto del botón se parta */
+    transition: background 0.2s;         /* Transición suave al pasar el ratón */
+}
+
+.button-apply-job:hover {
+    background: #2563eb;                 /* Azul un poco más intenso en :hover */
+}
+
+/* --- Clases preparadas para cuando las actives con JavaScript en el Módulo 03 --- */
+.button-apply-job.is-applied {
+    background: #16a34a;                 /* Se pondrá verde cuando apliques con JS */
+    cursor: default;                     /* Quita la manita cuando ya aplicaste */
+}
+
+.job-listing-card.is-hidden {
+    display: none;                       /* Ocultará las ofertas que no coincidan al filtrar con JS */
+}
+
+/* Barra de paginación (< 1 2 3 4 5 >) */
+.pagination {
+    display: flex;                       /* Pone los números en fila */
+    justify-content: center;             /* Los centra debajo de las ofertas */
+    gap: 0.4rem;                         /* Espacio entre números */
+    margin-top: 2rem;                    /* Separación respecto a la lista */
+}
+
+.pagination a {
+    color: #94a3b8;                      /* Números en gris claro */
+    text-decoration: none;               /* Sin subrayado */
+    padding: 0.45rem 0.8rem;             /* Tamaño cuadrado cómodo */
+    border-radius: 0.4rem;               /* Esquinas redondeadas */
+    font-size: 0.9rem;                   /* Tamaño limpio */
+}
+
+.pagination a:hover {
+    background: #1e293b;                 /* Fondo gris al pasar el ratón */
+    color: #f8fafc;                      /* Letra blanca */
+}
+
+.pagination a.is-active {
+    background: #1d74e4;                 /* Página actual (1) marcada en azul */
+    color: #ffffff;                      /* Número blanco */
+    font-weight: 600;                    /* Seminegrita */
+}
+
+/* =========================================================
+   7. PIE DE PÁGINA FINAL (usamos > para tocar SOLO el footer de body)
+   ========================================================= */
+body > footer {
+    text-align: center;                  /* Centra el texto de copyright */
+    padding: 1.5rem;                     /* Espacio arriba y abajo */
+    color: #64748b;                      /* Gris discreto */
+    border-top: 1px solid #1e2d42;       /* Línea fina separadora arriba del pie */
+}
